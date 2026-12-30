@@ -1,0 +1,33 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Node / JS Dependencies
+node_modules/
+server/node_modules/
+coverage/
+
+# Python Environments & Caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Runtime SQLite Databases, Uploads & Logs
+data/*.db
+data/*.db-*
+data/*.sqlite*
+uploads/*
+!uploads/.gitkeep
+!data/.gitkeep
+logs/
+server/logs/
+*.log
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Asset Handover - {{ asset.asset_code }}</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; }
+    .sheet { max-width: 800px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(15,23,42,.08); }
+    .head { display: flex; justify-content: space-between; border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    .sigs { display: flex; justify-content: space-between; margin-top: 48px; }
+    .sig-box { width: 42%; border-top: 1px solid #334155; padding-top: 6px; font-size: 13px; }
+    @media print { .no-print { display: none; } body { background: #fff; margin: 0; } .sheet { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="text-align:right;margin-bottom:10px"><button onclick="window.print()" style="padding:8px 16px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;cursor:pointer">Print Form</button></div>
+  <div class="sheet">
+    <div class="head">
+      <div><h2 style="margin:0;color:#1e3a8a">TechNova Solutions Pvt. Ltd.</h2><small>IT Asset Handover / Acknowledgement Form</small></div>
+      <div style="text-align:right"><strong>{{ asset.asset_code }}</strong><br/><small>Date: {{ now }}</small></div>
+    </div>
+    <table>
+      <tr><td><strong>Employee</strong></td><td>{{ assign.display_name or 'In Stock' }} ({{ assign.emp_code or '-' }})</td><td><strong>Department</strong></td><td>{{ assign.department_name or '-' }}</td></tr>
+      <tr><td><strong>Device</strong></td><td>{{ asset.brand }} {{ asset.model }} ({{ asset.category_name }})</td><td><strong>Serial Number</strong></td><td>{{ asset.serial_number }}</td></tr>
+      <tr><td><strong>Issued At</strong></td><td>{{ assign.issued_at or '-' }}</td><td><strong>Condition</strong></td><td>{{ assign.issue_condition or asset.condition }}</td></tr>
+    </table>
+    <h4>Hardware Configuration</h4>
+    <table>
+      <thead><tr><th>Property</th><th>Specification</th></tr></thead>
+      <tbody>
+        {% for k, v in cfg.items() %}
+        <tr><td>{{ k.replace('_', ' ').title() }}</td><td>{{ v }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p style="font-size:13px"><strong>Accessories:</strong> {{ accessories|join(', ') if accessories else 'Standard Charger & Bag' }}</p>
+    <p style="font-size:12px;color:#475569">I acknowledge receipt of the above company IT asset in good condition and agree to return it intact upon separation or IT refresh.</p>
+    <div class="sigs">
+      <div class="sig-box">Employee Signature ({{ assign.display_name or 'Employee' }})</div>
+      <div class="sig-box">IT Administrator Signature</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --surface-glass: rgba(17, 24, 39, 0.82);
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-subtle: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .data-table th {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .data-table tbody tr:hover {
+  background: rgba(79, 70, 229, 0.12);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .ems-dialog,
+[data-theme="dark"] .cmd-dialog {
+  background: #111827;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+}

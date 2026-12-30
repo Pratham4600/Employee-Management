@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Employee Profile - {{ emp.emp_code }}</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 24px; color: #0f172a; }
+    .sheet { max-width: 820px; margin: 0 auto; }
+    .head { display: flex; justify-content: space-between; border-bottom: 2px solid #1e3a8a; padding-bottom: 12px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="no-print" style="text-align:right;margin-bottom:10px"><button onclick="window.print()" style="padding:8px 16px;background:#1e3a8a;color:#fff;border:none;border-radius:6px;cursor:pointer">Print Profile</button></div>
+  <div class="sheet">
+    <div class="head">
+      <div><h2 style="margin:0;color:#1e3a8a">{{ emp.display_name }} ({{ emp.emp_code }})</h2><div>{{ emp.designation_title }} — {{ emp.department_name }}</div></div>
+      <div style="text-align:right"><small>TechNova Solutions Pvt. Ltd.</small><br/><small>Printed: {{ now }}</small></div>
+    </div>
+    <table>
+      <tr><td><strong>Work Email</strong></td><td>{{ emp.work_email }}</td><td><strong>Phone</strong></td><td>{{ emp.personal_phone }}</td></tr>
+      <tr><td><strong>Date of Joining</strong></td><td>{{ emp.doj }}</td><td><strong>Status</strong></td><td>{{ emp.status }} ({{ emp.work_mode }})</td></tr>
+      <tr><td><strong>Location</strong></td><td>{{ emp.location_name }}</td><td><strong>Reporting Manager</strong></td><td>{{ emp.manager_name or '-' }}</td></tr>
+    </table>
+    <h4>IT Skills</h4>
+    <table><thead><tr><th>Skill</th><th>Proficiency</th><th>Experience</th></tr></thead><tbody>
+      {% for s in skills %}<tr><td>{{ s.skill_name }}</td><td>{{ s.proficiency }}</td><td>{{ s.years_exp }} yrs</td></tr>{% endfor %}
+    </tbody></table>
+    <h4>Assigned IT Assets</h4>
+    <table><thead><tr><th>Code</th><th>Category</th><th>Model</th><th>Serial</th><th>Issued</th></tr></thead><tbody>
+      {% for a in assets %}<tr><td>{{ a.asset_code }}</td><td>{{ a.category_name }}</td><td>{{ a.brand }} {{ a.model }}</td><td>{{ a.serial_number }}</td><td>{{ a.issued_at or '-' }}</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</body>
+</html>

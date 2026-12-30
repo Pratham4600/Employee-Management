@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Payslip - {{ slip.emp_code }} - {{ slip.month_key }}</title>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: #0f172a; margin: 24px; background: #f8fafc; }
+    .sheet { max-width: 820px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(15,23,42,.08); }
+    .head { display: flex; justify-content: space-between; border-bottom: 2px solid #1e3a8a; padding-bottom: 14px; margin-bottom: 20px; }
+    h1 { margin: 0; color: #1e3a8a; font-size: 20px; }
+    .muted { color: #64748b; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #1e3a8a; color: #fff; }
+    .meta td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .net-box { background: #0d9488; color: #fff; padding: 14px 18px; border-radius: 8px; display: flex; justify-content: space-between; font-weight: 700; font-size: 16px; }
+    .actions { text-align: right; margin-bottom: 12px; }
+    .btn { background: #1e3a8a; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+    @media print { .actions { display: none; } body { background: #fff; margin: 0; } .sheet { box-shadow: none; } }
+  </style>
+</head>
+<body>
+  <div class="actions"><button class="btn" onclick="window.print()">Print Payslip</button></div>
+  <div class="sheet">
+    <div class="head">
+      <div>
+        <h1>TechNova Solutions Pvt. Ltd.</h1>
+        <div class="muted">14th Floor, Atlantis K10, Sarabhai Road, Vadodara, Gujarat 390007</div>
+      </div>
+      <div style="text-align:right">
+        <strong style="color:#0d9488">PAYSLIP — {{ slip.month_label }}</strong>
+        <div class="muted">Generated: {{ now }}</div>
+      </div>
+    </div>
+    <table class="meta">
+      <tr><td><strong>Employee</strong></td><td>{{ slip.display_name }} ({{ slip.emp_code }})</td><td><strong>Department</strong></td><td>{{ slip.department_name }}</td></tr>
+      <tr><td><strong>Designation</strong></td><td>{{ slip.designation_title }}</td><td><strong>DOJ</strong></td><td>{{ slip.doj }}</td></tr>
+      <tr><td><strong>Bank / A/C</strong></td><td>{{ slip.bank_name or '-' }} ({{ slip.account_masked or '-' }})</td><td><strong>PAN / UAN</strong></td><td>{{ slip.pan_masked or '-' }} / {{ slip.uan or '-' }}</td></tr>
+      <tr><td><strong>Paid Days</strong></td><td>{{ slip.paid_days }} / {{ slip.working_days }} (LOP: {{ slip.lop_days }})</td><td><strong>Status</strong></td><td>{{ slip.status }}</td></tr>
+    </table>
+    <table>
+      <thead><tr><th>Earnings</th><th class="num">Amount</th><th>Deductions</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+        {% set max_len = [earnings|length, deductions|length]|max %}
+        {% for i in range(max_len) %}
+        <tr>
+          <td>{{ earnings[i].name if i < earnings|length else '' }}</td>
+          <td class="num">{{ (earnings[i].amount_paise|inr) if i < earnings|length else '' }}</td>
+          <td>{{ deductions[i].name if i < deductions|length else '' }}</td>
+          <td class="num">{{ (deductions[i].amount_paise|inr) if i < deductions|length else '' }}</td>
+        </tr>
+        {% endfor %}
+        <tr>
+          <th>Total Gross</th><th class="num">{{ (slip.gross_paise + slip.bonus_paise + slip.reimbursement_paise)|inr }}</th>
+          <th>Total Deductions</th><th class="num">{{ slip.total_deductions_paise|inr }}</th>
+        </tr>
+      </tbody>
+    </table>
+    <div class="net-box"><span>NET PAYABLE</span><span>{{ slip.net_paise|inr }}</span></div>
+    <p class="muted" style="margin-top:16px">System-generated payslip from TechNova IT-EMS. No physical signature required.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>IT-EMS | TechNova Solutions Pvt. Ltd.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Arial,sans-serif' font-weight='bold' font-size='28'%3ETN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/layout.css" />
+  <link rel="stylesheet" href="/static/css/components.css" />
+  <link rel="stylesheet" href="/static/css/dark.css" />
+  <link rel="stylesheet" href="/static/css/animations.css" />
+
+  <!-- Allowed CDN Libraries: Chart.js, QRCode.js, GSAP + ScrollTrigger, Vanilla-Tilt.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js" defer></script>
+</head>
+<body>
+  <!-- Branded Splash Loader -->
+  <div id="app-splash" class="splash-screen" aria-label="Loading TechNova IT-EMS">
+    <div class="splash-card">
+      <div class="splash-ring"></div>
+      <div class="splash-logo">
+        <i class="bi bi-cpu-fill"></i>
+      </div>
+      <h2 class="splash-title">TechNova <span>IT-EMS</span></h2>
+      <p class="splash-sub">Enterprise People &amp; IT Asset Workspace</p>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Top Route Progress Bar -->
+  <div id="top-loader" class="top-loader" aria-hidden="true"></div>
+
+  <!-- Subtle Floating Background Shapes (Parallax) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1" data-parallax="0.06"></div>
+    <div class="aurora-blob blob-2" data-parallax="-0.05"></div>
+  </div>
+
+  <!-- Application Root -->
+  <div id="app-root"></div>
+
+  <!-- Reusable Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Reusable Modal Dialog -->
+  <dialog id="app-modal" class="ems-modal" aria-modal="true">
+    <div class="ems-modal-card">
+      <header class="ems-modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </header>
+      <div id="modal-body" class="ems-modal-body"></div>
+      <footer id="modal-footer" class="ems-modal-footer"></footer>
+    </div>
+  </dialog>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <dialog id="cmd-palette" class="cmd-dialog" aria-label="Global Search">
+    <div class="cmd-box">
+      <div class="cmd-input-wrap">
+        <i class="bi bi-search"></i>
+        <input id="cmd-input" type="text" placeholder="Search employees, EMP-0007, AST-00112, projects, or pages..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+  </dialog>
+
+  <!-- Avatar Hover Popover -->
+  <div id="avatar-popover" class="avatar-popover" role="tooltip" hidden></div>
+
+  <!-- Reusable Confirm Dialog Template -->
+  <template id="tpl-empty-state">
+    <div class="empty-state">
+      <div class="empty-float"><i class="bi bi-inbox"></i></div>
+      <h4>No records found</h4>
+      <p>Try adjusting your search or filter criteria.</p>
+    </div>
+  </template>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

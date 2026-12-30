@@ -1,0 +1,17 @@
+{
+  "name": "it-ems",
+  "version": "1.0.0",
+  "description": "IT-EMS: Full-Stack Employee Management System for an IT Company",
+  "private": true,
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && python -m pip install -r pyservice/requirements.txt && python -m pip install -r frontend/requirements.txt",
+    "dev": "concurrently -n API,PY,WEB -c cyan,yellow,green \"npm --prefix server run dev\" \"python pyservice/main.py\" \"python frontend/app.py\"",
+    "start": "concurrently -n API,PY,WEB -c cyan,yellow,green \"npm --prefix server start\" \"python pyservice/main.py\" \"python frontend/app.py\"",
+    "seed": "npm --prefix server run seed",
+    "reset-demo": "npm --prefix server run reset-demo",
+    "test": "npm --prefix server test && python -m pytest pyservice/tests"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
